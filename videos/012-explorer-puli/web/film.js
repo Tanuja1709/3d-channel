@@ -176,7 +176,8 @@ export function buildFilm(beats, geo) {
       const hp = boneWorld(farmer, 'Bip01_R_Hand'); NT.torch.position.copy(hp); NT.torchT.position.copy(hp).add(V(0, -1.2, back ? 6 : -6)); NT.torch.intensity = 60; NT.torchM.visible = true; NT.torchM.position.copy(hp); NT.torchM.lookAt(NT.torchT.position); }
     if (t >= p[6][2] && t < p[6][3]) { const lt = t - p[6][2]; show(farmer, 'm_work_mid', lt); farmer.group.position.set(-2.6, 0, 118.2); farmer.group.rotation.y = 0.2; }
     if (t >= p[6][3] && t < PB[7]) { const lt = t - p[6][3]; farmer.group.visible = true; farmer.group.position.set(-6 + Math.min(lt, 1.2) * 0.4 * 0, 0, 120 + Math.min(lt, 1.2) * 0.7); farmer.group.rotation.y = Math.PI + 0.3; show(farmer, 'm_idle_nervous_01', lt);
-      reach(farmer, 'R', boneWorld(farmer, 'Bip01_Head').add(V(0.12, 0, 0.05)), ramp(t, p[6][3] + 1.2, p[6][3] + 1.8));
+      { const ry = farmer.group.rotation.y, fw = V(Math.sin(ry), 0, Math.cos(ry)), rt = V(-Math.cos(ry), 0, Math.sin(ry)); // phone to the right ear, elbow down and out
+        reach(farmer, 'R', boneWorld(farmer, 'Bip01_Head').addScaledVector(rt, 0.11).addScaledVector(fw, 0.04).add(V(0, -0.03, 0)), ramp(t, p[6][3] + 1.2, p[6][3] + 1.8), 10, V(0, -1, 0).addScaledVector(rt, 0.7).addScaledVector(fw, 0.2)); }
       tN.group.visible = true; tN.group.position.set(-10, 0, 96); tN.group.rotation.y = 0.2; tN.pose('idle', lt);
       const hd = tN.group.position.clone().add(V(Math.sin(0.2) * 1.2, 0.95, Math.cos(0.2) * 1.2)); NT.eyes.forEach((e, i) => { e.position.copy(hd).add(V((i ? 0.08 : -0.08), 0, 0)); e.material.opacity = 0.9; });
       if (t > p[6][3] + 1.2) { phone.visible = true; phone.position.copy(boneWorld(farmer, 'Bip01_R_Hand')); phone.lookAt(boneWorld(farmer, 'Bip01_Head')); phoneGlow.intensity = 0.6; } }

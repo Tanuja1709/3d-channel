@@ -184,7 +184,7 @@ export function buildDay() {
       const k = smooth(372, 388, x) * (1 - smooth(432, 448, x)) * smooth(30, 40, z) * (1 - smooth(78, 92, z)); return lerp(wall, noise.noise(x * 0.1, z * 0.1) * 0.15, k); }
     if (x > 700) { const d = Math.hypot(x - 800, z + 20); return Math.max(0, 26 - d * 0.35) + noise.noise(x * 0.03, z * 0.03) * 3 - (d > 80 ? 8 : 0); }
     if (x < -300) return 0; // Tadoba habitat: flat, textured ground patch on top
-    return noise.noise(x * 0.01, z * 0.01) * 1.2;
+    return noise.noise(x * 0.01, z * 0.01) * 1.2 * smooth(70, 130, Math.hypot(x, z)); // village core flat: people, houses, tiger stand on y = 0
   };
   const colorFn = (c, x, y, z) => {
     if (x > 300 && x < 520) { if (Math.abs(z) < 36) c.setRGB(0.2, 0.17, 0.12); else c.setHSL(0.27, 0.45, 0.26 + noise.noise(x * 0.05, z * 0.05) * 0.05); }

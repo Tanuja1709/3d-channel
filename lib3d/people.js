@@ -85,11 +85,29 @@ export const clipDur = (n) => CLIPS[n].duration;
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _p = new THREE.Vector3(), _t = new THREE.Vector3();
 const _q = new THREE.Quaternion(), _qw = new THREE.Quaternion(), _qp = new THREE.Quaternion();
 // CCD two-bone reach: move side ('L'|'R') hand toward world target with weight w
-export function reach(act, side, target, w = 1, iters = 10) {
+// pole (optional, world direction): solve the arm as a two-bone chain with the elbow bent toward the pole,
+// so it can never flip backwards. Without a pole, the older CCD solve is used.
+const _S = new THREE.Vector3(), _E = new THREE.Vector3(), _H = new THREE.Vector3(), _d = new THREE.Vector3(), _pp = new THREE.Vector3();
+function aimBone(b, from, to) { // rotate bone b (in world space) so the vector `from` turns into `to`
+  _q.setFromUnitVectors(from.normalize(), to.normalize()); b.getWorldQuaternion(_qw); b.parent.getWorldQuaternion(_qp);
+  _qw.premultiply(_q); b.quaternion.copy(_qp.invert().multiply(_qw)); b.updateMatrixWorld(true);
+}
+export function reach(act, side, target, w = 1, iters = 10, pole = null) {
   if (w <= 0.001) return;
   const fa = act.bones[`Bip01_${side}_Forearm`], ua = act.bones[`Bip01_${side}_UpperArm`], hand = act.bones[`Bip01_${side}_Hand`];
   act.group.updateMatrixWorld(true);
   hand.getWorldPosition(_p); _t.copy(_p).lerp(target, Math.min(1, w));
+  if (pole) {
+    ua.getWorldPosition(_S); fa.getWorldPosition(_E); hand.getWorldPosition(_H);
+    const l1 = _S.distanceTo(_E), l2 = _E.distanceTo(_H);
+    _d.copy(_t).sub(_S); const L = Math.min(Math.max(_d.length(), 0.02), (l1 + l2) * 0.999); _d.normalize();
+    const a = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    _pp.copy(pole).addScaledVector(_d, -pole.dot(_d)).normalize();
+    const elbow = _S.clone().addScaledVector(_d, a).addScaledVector(_pp, h), wrist = _S.clone().addScaledVector(_d, L);
+    aimBone(ua, _E.clone().sub(_S), elbow.clone().sub(_S));
+    fa.getWorldPosition(_E); hand.getWorldPosition(_H); aimBone(fa, _H.clone().sub(_E), wrist.sub(_E));
+    return;
+  }
   for (let it = 0; it < iters; it++) for (const b of [fa, ua]) {
     b.getWorldPosition(_a); hand.getWorldPosition(_p);
     const v1 = _p.sub(_a).normalize(), v2 = _b.copy(_t).sub(_a).normalize();
