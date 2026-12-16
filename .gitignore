@@ -1,0 +1,40 @@
+# Only the originals go to GitHub: each video's script, final audio mix, thumbnail, final video and upload text,
+# plus the small code that builds them. Everything else (renders in progress, stills, check sheets, references,
+# Rocketbox assets, node_modules, API keys) stays local.
+/*
+!/.gitignore
+!/.gitattributes
+!/package.json
+!/package-lock.json
+!/*.docx
+!/tools/
+!/lib3d/
+!/branding/
+!/videos/
+
+/tools/models/
+/branding/stills/
+/branding/chk.jpg
+
+/videos/*/*
+!/videos/*/script_tts.txt
+!/videos/*/make_audio.py
+!/videos/*/make_music.py
+!/videos/*/web/
+!/videos/*/audio/
+/videos/*/audio/*
+!/videos/*/audio/mix.wav
+!/videos/*/final/
+/videos/*/final/*
+!/videos/*/final/final.mp4
+!/videos/*/final/thumbnail.jpg
+!/videos/*/final/upload.txt
+!/videos/*/final/credits.txt
+
+# never commit secrets
+.env
+.env.*
+
+# old backups / one-off fix scripts
+**/web/*_backup.js
+**/web/fix*.py
