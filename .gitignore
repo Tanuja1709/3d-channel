@@ -20,6 +20,7 @@
 !/videos/*/script_tts.txt
 !/videos/*/make_audio.py
 !/videos/*/make_music.py
+!/videos/*/build_voice.py
 !/videos/*/web/
 !/videos/*/audio/
 /videos/*/audio/*
@@ -38,3 +39,6 @@
 # old backups / one-off fix scripts
 **/web/*_backup.js
 **/web/fix*.py
+
+# python caches
+__pycache__/
