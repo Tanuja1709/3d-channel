@@ -3,7 +3,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 import puppeteer from 'puppeteer-core';
 const ROOT = 'd:/3d channel';
 const [videoDir, outArg, ...rest] = process.argv.slice(2);
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.gltf': 'application/json', '.hdr': 'application/octet-stream' };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   fs.readFile(p, (err, data) => { if (err) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': mime[path.extname(p)] || 'application/octet-stream' }); res.end(data); });
@@ -23,7 +23,7 @@ const toBuf = (d) => Buffer.from(d.slice(d.indexOf(',') + 1), 'base64');
 if (outArg === '--thumb') {
   const d = await page.evaluate(() => window.thumbAt()); fs.writeFileSync(rest[0], toBuf(d)); console.log('thumb done');
 } else if (outArg === '--stills') {
-  const ts = rest[0].split(',').map(Number); fs.mkdirSync(path.join(videoDir, 'stills'), { recursive: true });
+  const ts = rest[0] === 'auto' ? await page.evaluate('window.shotTimes()') : rest[0].split(',').map(Number); console.log('times', ts.join(',')); fs.mkdirSync(path.join(videoDir, 'stills'), { recursive: true });
   for (const t of ts) { const d = await page.evaluate(t => window.frameAt(t), t); fs.writeFileSync(path.join(videoDir, 'stills', `t${t.toFixed(2).padStart(6, '0')}.jpg`), toBuf(d)); }
   console.log('stills done');
 } else {

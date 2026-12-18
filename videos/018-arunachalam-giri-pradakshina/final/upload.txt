@@ -1,0 +1,42 @@
+TITLE OPTIONS
+1. EN: Lakhs Walk Around This Hill But Never Climb It! Why? | Arunachalam Giri Pradakshina #shorts
+   TE: లక్షల మంది ఈ కొండ ఎక్కరు! ఎందుకు? | అరుణాచలం గిరి ప్రదక్షిణ #shorts
+2. EN: This Hill Is Lord Shiva! Why Walk 14 km Barefoot Around It? #shorts
+   TE: ఈ కొండే శివుడు! 14 కి.మీ. చెప్పులు లేకుండా ఎందుకు నడుస్తారు? #shorts
+3. EN: The Hill That Changes Shape As You Walk! Arunachalam Secret #shorts
+   TE: నడుస్తుంటే కొండ ఆకారం మారిపోతుంది! అరుణాచలం రహస్యం #shorts
+
+DESCRIPTION
+ఈ కొండ ఎత్తు దాదాపు 2,600 అడుగులు. పైకి వెళ్ళే దారి కూడా ఉంది. కానీ ప్రతి పౌర్ణమికి లక్షల మంది ఈ కొండ ఎక్కరు. చెప్పులు కూడా లేకుండా, 14 కిలోమీటర్లు కొండ చుట్టూ నడుస్తారు. ఎందుకు?
+
+పురాణం ప్రకారం, శివుడు ఆకాశం నుంచి భూమి దాకా అగ్ని స్తంభంలా నిలబడ్డాడు. బ్రహ్మ హంసలా పైకి, విష్ణువు వరాహంలా కిందకి వెతికినా మొదలూ చివరా దొరకలేదు. ఆ అగ్ని స్తంభమే అరుణాచలం కొండగా మారింది అని నమ్మకం. అందుకే ఇక్కడ కొండే శివుడు, దాని చుట్టూ గిరి ప్రదక్షిణ.
+
+కొండ ఎప్పుడూ కుడి వైపే ఉండాలి, అంటే క్లాక్‌వైజ్‌గా నడవాలి. ఇంద్ర లింగం నుంచి మొదలు, దారిలో ఎనిమిది దిక్కులకీ ఎనిమిది లింగాలు. నడుస్తున్న కొద్దీ కొండ ఆకారం మారిపోతుంది: ఒకే కొండ, మూడు శిఖరాలు, నంది ముఖం, ఐదు శిఖరాలు.
+
+కార్తీక దీపం రోజు కొండ శిఖరం మీద పెద్ద దీపం. 2025లో 40 లక్షల మందికి పైగా వచ్చారు. భద్రత కోసం ఇప్పుడు భక్తులు కొండ ఎక్కకూడదని నిషేధం ఉంది.
+
+ఓం అరుణాచలేశ్వరాయ నమః
+
+ప్రతి ఆచారం వెనక నెక్స్ట్ ఏం జరుగుతుందో తెలుసుకోవాలంటే, Next Em Jarugutundi ని ఫాలో అవ్వండి!
+
+Note: the legend is shown as told in the Puranas, as a belief. Pournami crowd numbers vary by source, so the video says "lakhs". The town, shops and shrines are simplified 3D built in code; the hill, the road around it and the temple positions come from real map data. The deities' faces are not shown.
+
+HASHTAGS
+#shorts #arunachalam #tiruvannamalai #giripradakshina #girivalam #arunachaleswara #karthigaideepam #omnamahshivaya #telugufacts #telugushorts #nextemjarugutundi
+
+SOURCES (facts checked)
+- Tiruvannamalai district Girivalam page: https://tiruvannamalai.nic.in/girivalam/
+- Wikipedia: Arunachala, Girivalam, Annamalaiyar Temple, Parikrama
+- Ramana Maharshi on walking slowly: Letters from Sri Ramanasramam (quoted on Wikipedia Girivalam)
+- Inditales Girivalam walk (eight lingams, hill shapes, Nandi darsanam point); Wikivoyage Tiruvannamalai
+- ThePrint, Karthigai Deepam 2025 (about 40 lakh devotees)
+- DT Next and Lokmat Times: climbing ban on Deepam day 2024 and 2025
+
+CREDITS
+Terrain: AWS Terrain Tiles (Mapzen terrarium; SRTM and other public sources).
+Imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0), contains modified Copernicus Sentinel data 2016.
+Map data: © OpenStreetMap contributors (ODbL).
+People: "indian man" by iamandeep361 on Sketchfab (CC BY 4.0); animation clips from Microsoft Rocketbox (MIT).
+Trees, rocks, shrubs and skies: Poly Haven (CC0).
+Reference photos (Wikimedia Commons) were used for look only and are not shown.
+Everything else (town, gopurams, shrines, legend scenes) was built in code for this video. Voice: ElevenLabs. Sound effects: synthesized. No music.
